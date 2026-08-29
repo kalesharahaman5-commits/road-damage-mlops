@@ -1,0 +1,8 @@
+stages:
+  train:
+    cmd: python -m src.model.train --data_dir data/raw --arch mobilenet --epochs 5 --output_dir artifacts
+    deps: [src/model/train.py, src/model/architecture.py, src/data/preprocess.py, src/data/dataset.py, data/raw]
+    params: [training.arch, training.epochs, training.lr, training.batch_size]
+    outs: [artifacts/model.pt, artifacts/loss_curves.png, artifacts/confusion_matrix.png]
+    metrics:
+      - artifacts/manifest.json: { cache: false }
