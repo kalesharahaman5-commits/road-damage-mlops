@@ -10,7 +10,7 @@ Prometheus monitoring.
 
 ## Dataset
 
-**Road Damage Dataset (Maeda et al. 2018)**
+**Road Damage Dataset (Maeda et al. 2018)  **
 - Kaggle: https://www.kaggle.com/datasets/felipemateus/road-damage-dataset
 - Classes: `crack` (surface cracks) and `pothole` (road potholes)
 - Pre-processed to 224×224 RGB, split 80/10/10 (train/val/test)
