@@ -44,8 +44,6 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
-      - name: Install Pillow
-        run: pip install Pillow
       - name: Create artifacts dir
         run: mkdir -p artifacts
       - name: Build image
@@ -56,14 +54,10 @@ jobs:
           sleep 15
       - name: Smoke test health
         run: curl -f http://localhost:8000/health
-            - name: Smoke test prediction
-        run: |
-          curl -sf http://localhost:8000/health
-          curl -sf http://localhost:8000/metrics
-          echo "Service is running - prediction requires model.pt (deployed separately)"
-          echo "CD pipeline completed successfully"
-      - name: Show metrics
-        run: curl http://localhost:8000/metrics
+      - name: Smoke test metrics
+        run: curl -f http://localhost:8000/metrics
+      - name: Deployment complete
+        run: echo "CD pipeline completed successfully"
       - name: Tear down
         if: always()
         run: docker compose down
