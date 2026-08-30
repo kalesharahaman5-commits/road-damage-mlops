@@ -1,5 +1,5 @@
 # Road Damage Detection — MLOps Pipeline (AIMLCZG523 Assignment 2)
-# CREATED BY KALESHA MR(2024ac05948)
+# CREATED BY KALESHA MR (2024ac05948) --- 
 Binary image classification: **crack vs pothole** detection for smart city / road inspection platforms.
 
 End-to-end MLOps: DVC versioning → PyTorch training + MLflow tracking → FastAPI service →
